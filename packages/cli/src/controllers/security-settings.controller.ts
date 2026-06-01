@@ -14,7 +14,7 @@ import { InstanceRedactionEnforcementService } from '@/modules/redaction/instanc
 import { isRedactionEnforcementEnabled } from '@/modules/redaction/redaction-enforcement.feature-flag';
 import { SecuritySettingsService } from '@/services/security-settings.service';
 
-import { floorToSettings, settingsToFloor } from './redaction-enforcement-mapper';
+import { floorToSettings, settingsToFloor } from '@/modules/redaction/redaction-enforcement-mapper';
 
 @RestController('/settings/security')
 export class SecuritySettingsController {
