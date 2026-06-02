@@ -29,7 +29,7 @@ describe('RedactionContextHook', () => {
 		hook = new RedactionContextHook(service);
 	});
 
-	describe('when enforcement is active', () => {
+	describe('when enforcement is active (source = "instance")', () => {
 		it('emits "all" when manual:true production:true', async () => {
 			setEnforcement({ enforced: true, manual: true, production: true });
 
@@ -81,7 +81,7 @@ describe('RedactionContextHook', () => {
 		});
 	});
 
-	describe('when enforcement is inactive', () => {
+	describe('when enforcement is inactive (source = "workflow")', () => {
 		it('falls back to workflow.settings.redactionPolicy when enforced:false', async () => {
 			setEnforcement({ enforced: false, manual: true, production: true });
 

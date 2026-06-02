@@ -1,4 +1,5 @@
 import { Container } from '@n8n/di';
+import { parse as flattedParse, stringify as flattedStringify } from 'flatted';
 import { mock } from 'jest-mock-extended';
 import {
 	ExecutionContextHookRegistry,
@@ -9,6 +10,7 @@ import {
 import {
 	createRunExecutionData,
 	type INode,
+	type IRunExecutionData,
 	type IWorkflowExecuteAdditionalData,
 	type Workflow,
 	type WorkflowSettings,
@@ -124,6 +126,26 @@ describe('RedactionContextHook integration with establishExecutionContext', () =
 			version: 1,
 			policy: 'none',
 			source: 'workflow',
+		});
+	});
+
+	it('preserves redaction.source through flatted serialization (persistence round-trip)', async () => {
+		enforcementService.buildContext.mockResolvedValue({
+			enforcement: { enforced: true, manual: false, production: true },
+		});
+
+		const workflow = buildWorkflow('none');
+		const runExecutionData = buildRunExecutionData();
+
+		await establishExecutionContext(workflow, runExecutionData, additionalData, 'manual');
+
+		const serialized = flattedStringify(runExecutionData);
+		const restored = flattedParse(serialized) as IRunExecutionData;
+
+		expect(restored.executionData!.runtimeData!.redaction).toEqual({
+			version: 1,
+			policy: 'non-manual',
+			source: 'instance',
 		});
 	});
 });
