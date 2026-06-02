@@ -10,6 +10,7 @@ import type { Response } from 'express';
 
 import { ForbiddenError } from '@/errors/response-errors/forbidden.error';
 import { EventService } from '@/events/event.service';
+import type { RelayEventMap } from '@/events/maps/relay.event-map';
 import { InstanceRedactionEnforcementService } from '@/modules/redaction/instance-redaction-enforcement.service';
 import { isRedactionEnforcementEnabled } from '@/modules/redaction/redaction-enforcement.feature-flag';
 import { SecuritySettingsService } from '@/services/security-settings.service';
@@ -116,6 +117,17 @@ export class SecuritySettingsController {
 					before,
 					after,
 				});
+				// Report the resolved redaction policy alongside the other instance
+				// policies. Derived from the stored `{ enforced, manual, production }`
+				// shape; when IAM-702 stores the floor enum natively, source these
+				// from the floor value instead.
+				this.emitInstancePolicyUpdated(req, 'data_redaction_enforcement', after.enforced);
+				this.emitInstancePolicyUpdated(req, 'data_redaction_enforcement_manual', after.manual);
+				this.emitInstancePolicyUpdated(
+					req,
+					'data_redaction_enforcement_production',
+					after.production,
+				);
 			}
 		}
 
@@ -124,7 +136,7 @@ export class SecuritySettingsController {
 
 	private emitInstancePolicyUpdated(
 		req: AuthenticatedRequest,
-		settingName: '2fa_enforcement' | 'workflow_publishing' | 'workflow_sharing',
+		settingName: RelayEventMap['instance-policies-updated']['settingName'],
 		value: boolean,
 	) {
 		this.eventService.emit('instance-policies-updated', {

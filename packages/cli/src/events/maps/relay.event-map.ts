@@ -982,7 +982,13 @@ export type RelayEventMap = {
 
 	'instance-policies-updated': {
 		user: UserLike;
-		settingName: '2fa_enforcement' | 'workflow_publishing' | 'workflow_sharing';
+		settingName:
+			| '2fa_enforcement'
+			| 'workflow_publishing'
+			| 'workflow_sharing'
+			| 'data_redaction_enforcement'
+			| 'data_redaction_enforcement_manual'
+			| 'data_redaction_enforcement_production';
 		value: boolean;
 	};
 

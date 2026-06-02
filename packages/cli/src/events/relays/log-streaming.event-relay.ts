@@ -1053,6 +1053,12 @@ export class LogStreamingEventRelay extends EventRelay {
 					payload: user,
 				});
 				break;
+			case 'data_redaction_enforcement':
+			case 'data_redaction_enforcement_manual':
+			case 'data_redaction_enforcement_production':
+				// Telemetry-only signals. The audit trail for redaction enforcement
+				// is emitted separately via 'redaction-enforcement-updated'.
+				break;
 			default:
 				assertNever(settingName);
 		}
