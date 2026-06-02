@@ -36,7 +36,7 @@ describe('RedactionContextHook', () => {
 			const result = await hook.execute(buildOptions('none'));
 
 			expect(result).toEqual({
-				contextUpdate: { redaction: { version: 1, policy: 'all' } },
+				contextUpdate: { redaction: { version: 1, policy: 'all', source: 'instance' } },
 			});
 		});
 
@@ -46,7 +46,7 @@ describe('RedactionContextHook', () => {
 			const result = await hook.execute(buildOptions('none'));
 
 			expect(result).toEqual({
-				contextUpdate: { redaction: { version: 1, policy: 'non-manual' } },
+				contextUpdate: { redaction: { version: 1, policy: 'non-manual', source: 'instance' } },
 			});
 		});
 
@@ -56,7 +56,7 @@ describe('RedactionContextHook', () => {
 			const result = await hook.execute(buildOptions('all'));
 
 			expect(result).toEqual({
-				contextUpdate: { redaction: { version: 1, policy: 'manual-only' } },
+				contextUpdate: { redaction: { version: 1, policy: 'manual-only', source: 'instance' } },
 			});
 		});
 
@@ -66,7 +66,7 @@ describe('RedactionContextHook', () => {
 			const result = await hook.execute(buildOptions('all'));
 
 			expect(result).toEqual({
-				contextUpdate: { redaction: { version: 1, policy: 'none' } },
+				contextUpdate: { redaction: { version: 1, policy: 'none', source: 'instance' } },
 			});
 		});
 
@@ -76,7 +76,7 @@ describe('RedactionContextHook', () => {
 			const result = await hook.execute(buildOptions('non-manual'));
 
 			expect(result).toEqual({
-				contextUpdate: { redaction: { version: 1, policy: 'all' } },
+				contextUpdate: { redaction: { version: 1, policy: 'all', source: 'instance' } },
 			});
 		});
 	});
@@ -88,7 +88,7 @@ describe('RedactionContextHook', () => {
 			const result = await hook.execute(buildOptions('non-manual'));
 
 			expect(result).toEqual({
-				contextUpdate: { redaction: { version: 1, policy: 'non-manual' } },
+				contextUpdate: { redaction: { version: 1, policy: 'non-manual', source: 'workflow' } },
 			});
 		});
 
@@ -98,7 +98,7 @@ describe('RedactionContextHook', () => {
 			const result = await hook.execute(buildOptions('all'));
 
 			expect(result).toEqual({
-				contextUpdate: { redaction: { version: 1, policy: 'all' } },
+				contextUpdate: { redaction: { version: 1, policy: 'all', source: 'workflow' } },
 			});
 		});
 
@@ -108,7 +108,7 @@ describe('RedactionContextHook', () => {
 			const result = await hook.execute(buildOptions(undefined));
 
 			expect(result).toEqual({
-				contextUpdate: { redaction: { version: 1, policy: 'none' } },
+				contextUpdate: { redaction: { version: 1, policy: 'none', source: 'workflow' } },
 			});
 		});
 	});

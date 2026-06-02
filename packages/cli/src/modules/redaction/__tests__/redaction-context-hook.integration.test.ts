@@ -91,6 +91,7 @@ describe('RedactionContextHook integration with establishExecutionContext', () =
 		expect(runExecutionData.executionData!.runtimeData!.redaction).toEqual({
 			version: 1,
 			policy: 'all',
+			source: 'instance',
 		});
 	});
 
@@ -107,6 +108,7 @@ describe('RedactionContextHook integration with establishExecutionContext', () =
 		expect(runExecutionData.executionData!.runtimeData!.redaction).toEqual({
 			version: 1,
 			policy: 'non-manual',
+			source: 'workflow',
 		});
 	});
 
@@ -121,6 +123,7 @@ describe('RedactionContextHook integration with establishExecutionContext', () =
 		expect(runExecutionData.executionData!.runtimeData!.redaction).toEqual({
 			version: 1,
 			policy: 'none',
+			source: 'workflow',
 		});
 	});
 });

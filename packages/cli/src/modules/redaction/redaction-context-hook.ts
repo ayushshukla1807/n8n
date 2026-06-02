@@ -6,7 +6,7 @@ import {
 	HookDescription,
 	IContextEstablishmentHook,
 } from '@n8n/decorators';
-import type { WorkflowSettings } from 'n8n-workflow';
+import type { RedactionSource, WorkflowSettings } from 'n8n-workflow';
 
 import { InstanceRedactionEnforcementService } from './instance-redaction-enforcement.service';
 
@@ -54,11 +54,14 @@ export class RedactionContextHook implements IContextEstablishmentHook {
 			? deriveEnforcedPolicy(context.enforcement)
 			: (options.workflow.settings?.redactionPolicy ?? 'none');
 
+		const source: RedactionSource = context?.enforcement.enforced ? 'instance' : 'workflow';
+
 		return {
 			contextUpdate: {
 				redaction: {
 					version: 1,
 					policy,
+					source,
 				},
 			},
 		};
